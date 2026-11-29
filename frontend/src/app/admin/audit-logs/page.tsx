@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { History, ShieldAlert, CheckCircle, RefreshCw } from "lucide-react";
 import { TableSkeleton } from "@/components/ui/Skeleton";
 import { Button } from "@/components/ui/Button";
+import { apiUrl } from "@/lib/api";
 
 interface AuditLog {
   id?: string;
@@ -35,7 +36,7 @@ export default function AuditLogsPage() {
     setStatusMessage(null);
     try {
       const token = localStorage.getItem("token") || "";
-      const res = await fetch("http://127.0.0.1:8000/api/v1/admin/audit-logs?limit=100", {
+      const res = await fetch(apiUrl("/api/v1/admin/audit-logs?limit=100"), {
         headers: {
           Authorization: `Bearer ${token}`
         }

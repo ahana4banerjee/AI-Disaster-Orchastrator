@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { MapPin, Loader2, AlertTriangle, Layers } from "lucide-react";
 import type { RiskHotspot } from "@/components/ui/RiskHotspotsMap";
+import { apiUrl } from "@/lib/api";
 
 const RiskHotspotsMap = dynamic(
   () => import("@/components/ui/RiskHotspotsMap"),
@@ -34,7 +35,7 @@ export default function RiskIntelligencePage() {
     setError(null);
     try {
       const token = localStorage.getItem("token") || "";
-      const res = await fetch("http://127.0.0.1:8000/api/v1/analytics/risk-hotspots", {
+      const res = await fetch(apiUrl("/api/v1/analytics/risk-hotspots"), {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.status === 401) {

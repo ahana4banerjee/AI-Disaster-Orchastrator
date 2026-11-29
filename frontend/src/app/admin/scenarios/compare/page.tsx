@@ -16,6 +16,7 @@ import {
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { SeverityBadge } from "@/components/ui/SeverityBadge";
+import { apiUrl } from "@/lib/api";
 
 interface SearchParamsProps {
   searchParams: Promise<{ scenarioIds?: string }>;
@@ -164,7 +165,7 @@ export default function CompareScenariosBoard({ searchParams }: SearchParamsProp
 
       try {
         const token = localStorage.getItem("token") || "";
-        const res = await fetch("http://localhost:8000/api/v1/admin/scenarios/compare", {
+        const res = await fetch(apiUrl("/api/v1/admin/scenarios/compare"), {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

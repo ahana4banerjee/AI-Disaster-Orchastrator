@@ -7,6 +7,7 @@ import { Input, Select } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { TableSkeleton } from "@/components/ui/Skeleton";
 import { SeverityBadge } from "@/components/ui/SeverityBadge";
+import { apiUrl } from "@/lib/api";
 
 interface DisasterRecord {
   _id?: string;
@@ -55,7 +56,7 @@ export default function RecordsPage() {
     setStatusMessage(null);
     try {
       const token = localStorage.getItem("token") || "";
-      let url = `http://127.0.0.1:8000/api/v1/admin/records?page=${page}&limit=10&sortBy=${sortField}&sortOrder=${sortOrder}`;
+      let url = apiUrl(`/api/v1/admin/records?page=${page}&limit=10&sortBy=${sortField}&sortOrder=${sortOrder}`);
       if (countryFilter.trim()) url += `&country=${encodeURIComponent(countryFilter.trim())}`;
       if (typeFilter) url += `&disasterType=${encodeURIComponent(typeFilter)}`;
       if (severityFilter) url += `&severity=${encodeURIComponent(severityFilter)}`;

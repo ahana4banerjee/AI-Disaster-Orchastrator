@@ -28,6 +28,7 @@ import {
 } from "recharts";
 import { KPISkeleton, ChartSkeleton } from "@/components/ui/Skeleton";
 import { SeverityBadge } from "@/components/ui/SeverityBadge";
+import { apiUrl } from "@/lib/api";
 
 export default function AdminDashboard() {
   const [mounted, setMounted] = useState(false);
@@ -71,7 +72,7 @@ export default function AdminDashboard() {
     const fetchKPIs = async () => {
       try {
         const token = localStorage.getItem("token") || "";
-        const res = await fetch(`http://127.0.0.1:8000/api/v1/analytics/dashboard${querySuffix}`, {
+        const res = await fetch(apiUrl(`/api/v1/analytics/dashboard${querySuffix}`), {
           headers: {
             Authorization: `Bearer ${token}`
           }
@@ -116,7 +117,7 @@ export default function AdminDashboard() {
     const fetchTrends = async () => {
       try {
         const token = localStorage.getItem("token") || "";
-        const res = await fetch(`http://127.0.0.1:8000/api/v1/analytics/trends${querySuffix}`, {
+        const res = await fetch(apiUrl(`/api/v1/analytics/trends${querySuffix}`), {
           headers: {
             Authorization: `Bearer ${token}`
           }

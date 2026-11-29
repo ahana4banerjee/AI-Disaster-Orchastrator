@@ -28,6 +28,7 @@ import {
 } from "recharts";
 import { Button } from "@/components/ui/Button";
 import { useSimulationWebSocket } from "@/hooks/useSimulationWebSocket";
+import { apiUrl } from "@/lib/api";
 
 interface ResourceItem {
   key: string;
@@ -172,7 +173,7 @@ function ResourcesDashboardContent() {
     setLoadingList(true);
     try {
       const token = localStorage.getItem("token") || "";
-      const res = await fetch("http://127.0.0.1:8000/api/v1/simulations/?limit=50", {
+      const res = await fetch(apiUrl("/api/v1/simulations/?limit=50"), {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.status === 401) {
@@ -205,7 +206,7 @@ function ResourcesDashboardContent() {
       try {
         const token = localStorage.getItem("token") || "";
         const res = await fetch(
-          `http://127.0.0.1:8000/api/v1/resources/simulations/${simId}`,
+          apiUrl(`/api/v1/resources/simulations/${simId}`),
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -277,7 +278,7 @@ function ResourcesDashboardContent() {
     try {
       const token = localStorage.getItem("token") || "";
       const res = await fetch(
-        `http://127.0.0.1:8000/api/v1/resources/simulations/${selectedSimId}/inventory`,
+        apiUrl(`/api/v1/resources/simulations/${selectedSimId}/inventory`),
         {
           method: "PUT",
           headers: {
