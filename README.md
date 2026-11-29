@@ -5,13 +5,13 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.95%2B-009688.svg)](https://fastapi.tiangolo.com/)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org/)
-[![React 19](https://img.shields.io/badge/React-19-61DAFB.svg)](https://react.dev/)
 [![MongoDB Atlas](https://img.shields.io/badge/MongoDB%20Atlas-Managed-47A248.svg)](https://www.mongodb.com/atlas)
 [![ML Stack](https://img.shields.io/badge/ML-XGBoost%20%7C%20LightGBM%20%7C%20Scikit--Learn-orange.svg)](https://xgboost.readthedocs.io/)
 [![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED.svg)](https://www.docker.com/)
 
 > **Live Application:** 
 [https://ai-disaster-orchastrator.vercel.app](https://ai-disaster-orchastrator.vercel.app)
+
 > **Backend API Docs:** 
 [https://disaster-backend-ti81.onrender.com/docs](https://disaster-backend-ti81.onrender.com/docs)
 
@@ -211,4 +211,5 @@ graph TD
 
 **Ahana Banerjee**  
 GitHub: [@ahana4banerjee](https://github.com/ahana4banerjee)
+
 JNTUH, 4th year, ECE
