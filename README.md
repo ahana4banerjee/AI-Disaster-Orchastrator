@@ -1,220 +1,214 @@
 # AI Disaster Intelligence & Decision Support Platform
-### A Data-Driven Crisis Mitigation & Preparedness Solution
 
-[![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.95%2B-green.svg)](https://fastapi.tiangolo.com/)
-[![React](https://img.shields.io/badge/React-18.0%2B-blue.svg)](https://react.dev/)
-[![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.0%2B-purple.svg)](https://tailwindcss.com/)
-[![MongoDB Atlas](https://img.shields.io/badge/MongoDB%20Atlas-Managed-emerald.svg)](https://www.mongodb.com/atlas)
-[![ML Engine](https://img.shields.io/badge/ML--Stack-XGBoost%20%7C%20LightGBM%20%7C%20Scikit--Learn-orange.svg)](https://xgboost.readthedocs.io/)
+### A Data-Driven Crisis Mitigation, Cascading Simulation & Citizen Preparedness System
 
----
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.95%2B-009688.svg)](https://fastapi.tiangolo.com/)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org/)
+[![React 19](https://img.shields.io/badge/React-19-61DAFB.svg)](https://react.dev/)
+[![MongoDB Atlas](https://img.shields.io/badge/MongoDB%20Atlas-Managed-47A248.svg)](https://www.mongodb.com/atlas)
+[![ML Stack](https://img.shields.io/badge/ML-XGBoost%20%7C%20LightGBM%20%7C%20Scikit--Learn-orange.svg)](https://xgboost.readthedocs.io/)
+[![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED.svg)](https://www.docker.com/)
 
-## 📖 Executive Summary
-
-The **AI Disaster Intelligence & Decision Support Platform** is an enterprise-grade web application designed to help **Disaster Management Authorities (Admins)** make operational allocation decisions and **Citizens (Public)** understand localized hazards using historical disaster records.
-
-The platform is backed by the global **EM-DAT database (2000-2026)**, containing over **16,800 validated disaster records** spanning natural (geophysical, hydrological, meteorological, climatological, biological) and technological crisis events. It applies tree-based machine learning models (LightGBM, XGBoost) and clustering models to provide predictive hazard severity indices, expected casualty counts, resource deficit calculations, and time-stepped cascading simulations.
-
----
-
-## 🛠️ Technology Stack & Core Concepts
-
-* **Frontend**: React (TypeScript) + Next.js (Router & Server-side rendering primitives) + Tailwind CSS (HSL colors, glassmorphism theme tokens).
-* **Backend**: FastAPI (Python) asynchronous endpoints + Uvicorn server processes.
-* **Database**: MongoDB Atlas Cluster (sharded by country, 2dsphere indexes for coordinate lookups) + Redis Cache.
-* **Machine Learning**: LightGBM (classification), XGBoost (multi-target regression), Scikit-Learn KNN (cosine nearest-neighbors similarity search), K-Means (vulnerability clustering), and SHAP (Shapley local feature explainability).
-* **Async Ingestion & Task Queue**: Celery/Redis queue for execution workflows + WebSockets for real-time telemetry streams.
+> **Live Application:** 
+[https://ai-disaster-orchastrator.vercel.app](https://ai-disaster-orchastrator.vercel.app)
+> **Backend API Docs:** 
+[https://disaster-backend-ti81.onrender.com/docs](https://disaster-backend-ti81.onrender.com/docs)
 
 ---
 
-## 📐 Platform Core Architecture
+## Problem Statement
 
-The platform operates as a decoupled, multi-tier service layout:
+Emergency Operations Centers (EOCs) and citizens often face two critical gaps during natural and technological disasters:
+
+1. **Fragmented Historical Intelligence:** Global disaster datasets (such as EM-DAT) suffer from severe missingness (~89% missing coordinates, ~80% missing magnitudes and economic damages), skewed casualty distributions, and incompatible magnitude scales (Richter, km/h, km²), making naive modeling unreliable.
+2. **Static Response Planning:** Traditional dashboards only show past counts rather than modeling **cascading infrastructure failures** (e.g., power outage → road blockade → hospital overload → resource deficits) or translating historical risk into actionable citizen preparedness plans.
+
+## Project Solution
+
+The **AI Disaster Intelligence & Decision Support Platform** unifies **16,789 validated EM-DAT disaster records (2000–2026)** with a decoupled microservice architecture to serve two dedicated portals:
+
+- **Admin EOC Command Center:** Predicts multi-target casualties and derived severity (`Low`, `Medium`, `High`, `Extreme`), retrieves top-K historical analogies via Cosine KNN, maps regional vulnerability clusters, runs **Hour 0–48 cascading simulations** with real-time WebSocket telemetry and resource deficit analysis, and compiles immutable **PDF / Markdown / CSV Situation Reports**.
+- **Public Citizen Preparedness Portal:** Translates localized historical risk into interactive hazard risk scores, geospatial disaster exploration (`2dsphere` radius queries), tailored preparedness checklists, family emergency action plans, household readiness scoring, and an interactive EOC safety assistant.
+
+---
+
+## Main Features
+
+Full feature specifications are documented in [docs/FEATURE_CATALOG.md](docs/FEATURE_CATALOG.md), [docs/ADMIN_FEATURES.md](docs/ADMIN_FEATURES.md), and [docs/PUBLIC_FEATURES.md](docs/PUBLIC_FEATURES.md).
+
+### 1. Admin EOC Portal ([docs/ADMIN_FEATURES.md](docs/ADMIN_FEATURES.md))
+- **Disaster Analytics Dashboard:** Time-windowed KPIs, multi-year trends, and impact aggregations.
+- **Disaster Records Explorer:** Server-side paginated, searchable, filterable (country/region, disaster type, severity), and sortable EM-DAT table.
+- **Impact & Severity Predictor:** Multi-output XGBoost regression + dynamic percentile-derived severity classification.
+- **Historical Similarity Finder:** Cosine KNN search returning the top matching historical events with distance scores and casualty context.
+- **Regional Risk Intelligence:** K-Means vulnerability clustering with interactive Leaflet geospatial hotspot overlays and anomaly breakdowns.
+- **Cascading Simulation Engine (Hour 0–48):** Asynchronous step-by-step progression (landfall → utility decay → road blockades → hospital triage → KNN recovery forecast) streamed over WebSockets.
+- **Resource Planner & Deficit Analyzer:** Computes required ambulances, rescue teams, medical teams, relief camps, and food units against local inventory (`EMERALD` / `AMBER` / `CRIMSON` shortfall indicators).
+- **Scenario Comparison Engine:** Side-by-side comparison of saved disaster scenarios and simulation outcomes.
+- **AI Situation Reports & Exports:** Immutable versioned report snapshots (`ReportSnapshot`) with non-blocking `ReportLab` PDF, Markdown, and CSV downloads.
+- **Admin Operations & Comms Drawer:** Live audit activity feed and coordinator handover notes.
+
+### 2. Public Preparedness Portal ([docs/PUBLIC_FEATURES.md](docs/PUBLIC_FEATURES.md))
+- **Personal Risk Checker:** Country/region hazard frequency breakdown and localized 0–100 risk score.
+- **Nearby Disaster Explorer:** Geospatial `2dsphere` radius search (`longitude`, `latitude`, `radiusKm`) for historical events.
+- **Hazard Awareness Guides:** Structured safety protocols across geophysical, hydrological, meteorological, and climatological hazards.
+- **Preparedness Checklist & Family Emergency Planner:** Custom household evacuation & medical action plans with print-ready EOC formatting.
+- **Readiness Score Engine & Safety Assistant:** Diagnostic preparedness scoring (0–100) and conversational preparedness guidance.
+
+---
+
+## Methodology
+
+1. **Data Profiling & Idempotent Ingestion:** Profiled EM-DAT records ([docs/EMDAT_SCHEMA_ANALYSIS.md](docs/EMDAT_SCHEMA_ANALYSIS.md)), resolved missing coordinates via 252 ISO country centroids, preserved missingness indicators (`deaths_is_missing`), fixed inverted timelines, and bulk-loaded `16,789` records into MongoDB Atlas ([docs/DATABASE_DESIGN.md](docs/DATABASE_DESIGN.md)).
+2. **Leakage-Free Preprocessing & Feature Engineering:** Built a scikit-learn `DisasterPreprocessor` ([docs/ML_DESIGN.md](docs/ML_DESIGN.md)) featuring **K-Fold Smoothed Target Encoding**, **Group-wise Magnitude Normalization** (per disaster type), **Cyclic Month Encoding** ($\sin/\cos$), and **Disaster Duration (`duration_days`)** under strict chronological train/test splits.
+3. **Derived Severity & Similarity Modeling:** Trained multi-target **XGBoost** log-scale regressors ($z = \ln(y + 1)$) paired with dynamic percentile thresholds for severity classes, **Cosine KNN** for historical event analogy retrieval, and **K-Means ($K=4$)** for subregional vulnerability clustering.
+4. **Decoupled Service Orchestration:** Separated the **Next.js 16** frontend, **FastAPI** core gateway/simulation backend, and **FastAPI** ML inference microservice ([ARCHITECTURE.md](ARCHITECTURE.md), [docs/API_SPEC.md](docs/API_SPEC.md)).
+5. **Cascading Simulation & Reporting:** Implemented Hour 0–48 state transitions with dual-redundant REST + WebSocket updates, infrastructure-scaled `ResourceEngine` deficit formulas, and threadpool-offloaded `ReportLab` PDF rendering.
+6. **Containerization & Cloud CI/CD:** Packaged all services into non-root Docker images with health checks, centralized environment-driven API/WS URLs, GitHub Actions CI, and production deployment across **Vercel**, **Render**, and **MongoDB Atlas** ([docs/DEPLOYMENT_ARCHITECTURE.md](docs/DEPLOYMENT_ARCHITECTURE.md)).
+
+---
+
+## Technical Stack & Key Terms
+
+| Layer | Technologies & Concepts |
+| :--- | :--- |
+| **Frontend** | Next.js 16 (App Router, Standalone Build), React 19, TypeScript, Tailwind CSS v4, Leaflet / React-Leaflet, Recharts, Lucide Icons, WebSocket Client |
+| **Core Backend** | FastAPI, Uvicorn (ASGI), Pydantic v2 & `pydantic-settings`, Motor (Async MongoDB Driver), `python-jose` (HS256 JWT), `passlib` (`bcrypt`), HTTPOnly Refresh Cookies (`SameSite=None; Secure`), `ReportLab` PDF Engine, `httpx` |
+| **ML Microservice** | XGBoost, LightGBM, Scikit-Learn (Cosine KNN, K-Means, `StandardScaler`), `joblib` Model Registry, Pandas, NumPy, K-Fold Out-of-Fold Target Encoding |
+| **Database** | MongoDB Atlas (14 collections, `2dsphere` geospatial indexes, compound query indexes) |
+| **DevOps & Cloud** | Docker (Multi-stage builds, non-root users), Docker Compose, GitHub Actions CI, Render (Docker Web/Private Services), Vercel |
+
+---
+
+## System & Deployment Architecture
 
 ```mermaid
 graph TD
-    subgraph UI Layer [Client Browser - Next.js]
-        A1[Admin Management Panel]
-        A2[Public Prep Portal]
-    end
-
-    subgraph Gateway [Ingress]
-        LB[Nginx Proxy Ingress]
-        API[FastAPI Gateway Router]
-    end
-
-    subgraph Service Tier [Compute Workers]
-        Core[FastAPI Core Logic Service]
-        ML[FastAPI ML Inference Engine]
-        RedisSvc[(Redis Memory Cache)]
-    end
-
-    subgraph Storage Tier [Data Persistence]
-        Mongo[(MongoDB Atlas Cluster)]
-    end
-
-    A1 -->|WebSocket / HTTPS| LB
-    A2 -->|HTTPS| LB
-    LB --> API
-    API --> Core
-    API --> ML
-    Core --> ML
-    Core --> RedisSvc
-    ML --> RedisSvc
-    Core --> Mongo
-    ML --> Mongo
+    UI["Vercel: Next.js 16 Frontend"] -->|HTTPS / WSS| API["Render: FastAPI Core Backend"]
+    API -->|Internal HTTP| ML["Render: ML Inference Service (.joblib)"]
+    API -->|Motor Async TLS| DB[("MongoDB Atlas: disaster_db")]
 ```
+
+- **Full System Architecture:** [ARCHITECTURE.md](ARCHITECTURE.md)
+- **Container & Cloud Deployment Architecture:** [docs/DEPLOYMENT_ARCHITECTURE.md](docs/DEPLOYMENT_ARCHITECTURE.md)
 
 ---
 
-## 🗂️ Module Architecture Overview
+## Setup & Installation
 
-The platform splits operations between two discrete portals:
+### Option 1: Run with Docker Compose (Recommended)
 
-### 1. Admin Portal (Crisis Decision Support)
-* **Disaster Statistics Dashboard**: Visualizes multi-decadal trends, event frequency filters, and historical casualty ranges.
-* **Impact & Severity Predictor**: Returns forecasted casualty vectors (deaths, total affected) and severity indices (Low, Medium, High, Extreme) for custom hazard inputs.
-* **Historical Similarity Finder**: Extracts the top 5 nearest matching past disasters to justify predictions.
-* **Cascading Simulation Engine**: Runs time-stepped event loops forecasting secondary logistical failures (e.g. road blocks -> ambulance delays).
-* **Resource Planner & Deficit Analyzer**: Calculates ambulance, relief camp, and food ration requirements, identifying local stock shortages.
-* **AI Situation Report Generator**: Compiles metrics into markdown tables and exports downloadable PDF briefs.
+**Prerequisites:** Docker Desktop (or Docker Engine + Compose v2) and a MongoDB Atlas cluster.
 
-### 2. Public Portal (Citizen Preparedness)
-* **Personal Risk Checker**: Generates localized hazard cards, hazard frequencies, and a 0-100 regional risk score.
-* **Nearby Disaster Explorer**: Identifies recent historical anomalies occurring within a radius of the user's location.
-* **Preparedness Assistant**: Generates survival packing lists customized by hazard types.
-* **Family Emergency Planner**: Collects household data to produce evacuation plans.
-* **Readiness Score Engine**: Computes family preparedness ratings (0-100) using diagnostic questionnaires.
-
----
-
-## 📂 Repository Navigation Map
-
-Detailed design specifications are located in the [docs/](file:///d:/Projects/Personal/AI-Disaster-Orchastrator/docs/) folder and root directory:
-
-```
-├── ARCHITECTURE.md          # Global System Topology, workflows, and deployment specifications
-├── ROADMAP.md               # 9-Phase technical project implementation roadmap
-└── docs/
-    ├── ADMIN_FEATURES.md    # Product specifications for admin portal modules
-    ├── PUBLIC_FEATURES.md   # Product specifications for citizen preparedness modules
-    ├── ML_DESIGN.md         # Algorithms, feature engineering, mathematical formulations, & metrics
-    ├── DATABASE_DESIGN.md   # MongoDB Atlas collection schemas, validations, and indexes
-    └── API_SPEC.md          # FastAPI endpoint layouts, payloads, and WebSocket routes
-```
-
-### Direct Specification Links:
-* **System Architecture Blueprint**: [ARCHITECTURE.md](file:///d:/Projects/Personal/AI-Disaster-Orchastrator/ARCHITECTURE.md)
-* **ML Design Specifications**: [docs/ML_DESIGN.md](file:///d:/Projects/Personal/AI-Disaster-Orchastrator/docs/ML_DESIGN.md)
-* **MongoDB Schemas & Index Setup**: [docs/DATABASE_DESIGN.md](file:///d:/Projects/Personal/AI-Disaster-Orchastrator/docs/DATABASE_DESIGN.md)
-* **FastAPI Endpoint Schemas**: [docs/API_SPEC.md](file:///d:/Projects/Personal/AI-Disaster-Orchastrator/docs/API_SPEC.md)
-* **Engineering Implementation Roadmap**: [ROADMAP.md](file:///d:/Projects/Personal/AI-Disaster-Orchastrator/ROADMAP.md)
+1. **Clone the repository and create `.env`:**
+   ```bash
+   git clone https://github.com/ahana4banerjee/AI-Disaster-Orchastrator.git
+   cd AI-Disaster-Orchastrator
+   cp .env.example .env
+   ```
+2. **Configure `.env`:** Set `MONGO_URI` (your MongoDB Atlas URI) and `JWT_SECRET_KEY` (a strong random 64-char hex string).
+3. **Validate and start all containers:**
+   ```bash
+   docker compose config -q
+   docker compose up --build
+   ```
+4. **Access the containerized services:**
+   - Frontend: `http://localhost:3000`
+   - Backend API & Swagger: `http://localhost:8000/docs`
+   - ML Service (internal `disaster_net` at `http://ml_service:8001`)
 
 ---
 
-## 📈 Engineering Implementation Progress
+### Option 2: Run Locally Without Docker
 
-We follow a progressive roadmap containing clear exit milestones:
+**Prerequisites:** Python `3.10+`, Node.js `20+` & `npm`, and MongoDB Atlas URI.
 
-* [x] **Phase 0: Research & Data Understanding** (EM-DAT distribution analysis, severity definitions)
-* [x] **Phase 1: Ingestion & Data Pipeline** (MongoDB bulk writes, cleaning coordinates, validation filters)
-* [x] **Phase 2: Machine Learning Foundation** (LightGBM severity, XGBoost regression, Cosine similarity, K-Means clustering)
-* [x] **Phase 3: Core API & Admin Portal Basics** (FastAPI setup, Next.js routing layouts, basic dashboard tables)
-* [x] **Phase 4: Public Portal & Readiness Checker** (Personal Risk Checker, Preparedness Assistant, Family Planner, Readiness Scores, EOC AI Chatbot)
-* [x] **Phase 5: Scenario Template Engine** (Comparing saved simulations side-by-side)
-* [x] **Phase 6: Asynchronous Simulation Engine** (Temporal progression Hour 0–48, WebSocket streaming, infrastructure cascades, SVG transit maps, healthcare trackers, KNN recovery forecasts, Resource Recommendation & Deficit Analyzer, and `/admin/resources` dashboard)
-* [x] **Phase 7: AI Situation Report & Exports** (Immutable versioned snapshots, active/incomplete simulation support, AI provenance section, ReportLab multi-page EOC PDFs, Markdown & CSV exports, `/admin/reports` portal, and EOC Admin Activity & Comms Side Portal)
-* [x] **Phase 8: Containerization, CI/CD & Deployment Preparation** (Multi-stage Dockerfiles, `docker-compose.yml`, centralized `NEXT_PUBLIC_API_URL`/`NEXT_PUBLIC_WS_URL`, `render.yaml`, GitHub Actions CI, and Vercel/Render/Atlas deployment guides — ready for manual cloud deployment)
+1. **Clone and configure environment:**
+   ```bash
+   git clone https://github.com/ahana4banerjee/AI-Disaster-Orchastrator.git
+   cd AI-Disaster-Orchastrator
+   cp .env.example .env
+   ```
+   Populate `MONGO_URI` and `JWT_SECRET_KEY` in `.env`.
 
----
+2. **Set up Python virtual environment & install dependencies:**
+   ```bash
+   python -m venv .venv
+   # Windows:
+   .venv\Scripts\activate
+   # macOS / Linux:
+   source .venv/bin/activate
 
-## 🚀 Local Development Setup Quickstart
+   pip install -r backend/requirements.txt
+   pip install -r ml_service/requirements.txt
+   ```
 
-Follow these steps to configure and run the application services locally on your machine.
+3. **Initialize MongoDB indexes & seed data (first-time setup):**
+   ```bash
+   python scripts/db_init.py
+   python scripts/ingest_data.py --csv data/raw/public_emdat_custom_request_2026-06-16_b4cec7bb-ec36-4c87-9762-f7cc13e97076.csv
+   python scripts/run_clustering.py
+   ```
 
-### 📋 Prerequisites
-* **Python 3.10+** (For core backend and machine learning services)
-* **Node.js 18+** & **npm** (For the React/Next.js frontend portal)
-* **MongoDB Atlas Cluster** (or a local MongoDB database instance)
-* **Docker & Docker Compose** (*Optional; containerization scripts are structured for production deployment and will be fully wired in the future under Phase 8*)
+4. **Start the ML Service (Terminal 1):**
+   ```bash
+   cd ml_service
+   uvicorn main:app --reload --host 127.0.0.1 --port 8001
+   ```
 
----
+5. **Start the Core Backend (Terminal 2):**
+   ```bash
+   cd backend
+   uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+   ```
 
-### 🛠️ Step-by-Step Installation
+6. **Start the Frontend (Terminal 3):**
+   ```bash
+   cd frontend
+   npm ci
+   npm run dev
+   ```
 
-#### 1. Fork and Clone the Repository
-Fork the repository on GitHub, then clone your fork locally:
-```bash
-git clone https://github.com/ahana4banerjee/AI-Disaster-Orchastrator.git
-cd AI-Disaster-Orchastrator
-```
-
-#### 2. Configure Environment Variables
-Copy the template configuration file in the project root directory to create your `.env` file:
-```bash
-cp .env.example .env
-```
-Open the `.env` file and configure your own keys:
-* Set `MONGO_URI` to your MongoDB Atlas connection string.
-* Set `SECRET_KEY` to a secure, random string (used for JWT encryption).
-
-#### 3. Run the Database Initialization & Seeding Pipeline
-Create your Python virtual environment, install backend dependencies, initialize MongoDB indexes/collections, and ingest the EM-DAT disaster dataset:
-```bash
-# Create Python virtual environment
-python -m venv .venv
-
-# Activate the virtual environment
-# On Windows:
-.venv\Scripts\activate
-# On macOS/Linux:
-source .venv/bin/activate
-
-# Install backend dependencies
-cd backend/
-pip install -r requirements.txt
-cd ..
-
-# Initialize MongoDB collections and indexes
-python scripts/db_init.py
-
-# Ingest the historical EM-DAT dataset
-python scripts/ingest_data.py --csv data/raw/public_emdat_custom_request_2026-06-16_b4cec7bb-ec36-4c87-9762-f7cc13e97076.csv
-```
-
-#### 4. Run the Python Backend Services
-Start the Core API Backend and the Machine Learning Inference Service in separate terminal windows (make sure your virtual environment is active in both):
-
-* **FastAPI Core Gateway API (Port 8000)**:
-  ```bash
-  cd backend/
-  python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
-  ```
-* **ML Inference Microservice (Port 8001)**:
-  ```bash
-  cd ml_service/
-  python -m uvicorn main:app --reload --host 127.0.0.1 --port 8001
-  ```
-
-#### 5. Run the Frontend Development Server
-Open a new terminal window, navigate to the `frontend/` folder, install npm dependencies, and start the Next.js development server:
-```bash
-cd frontend/
-npm install
-npm run dev
-```
+7. **Open in browser:**
+   - Frontend: [http://localhost:3000](http://localhost:3000)
+   - Backend Docs: [http://localhost:8000/docs](http://localhost:8000/docs)
+   - ML Service Docs: [http://localhost:8001/docs](http://localhost:8001/docs)
 
 ---
 
-### 🔗 Project Port References & API Docs
-* **Next.js Client Dashboard**: [http://localhost:3000](http://localhost:3000) (Default test credentials: `admin_test@earth.org` / `SecurePassword123!`)
-* **FastAPI Gateway Documentation**: [http://localhost:8000/docs](http://localhost:8000/docs)
-* **FastAPI ML Service Documentation**: [http://localhost:8001/docs](http://localhost:8001/docs)
+## Documentation Index
+
+| Document | Description |
+| :--- | :--- |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | System topology, backend/ML/DB design, and simulation workflows |
+| [docs/DEPLOYMENT_ARCHITECTURE.md](docs/DEPLOYMENT_ARCHITECTURE.md) | Dockerfiles, Docker Compose, Render, Vercel, Env Vars, and CI/CD |
+| [ROADMAP.md](ROADMAP.md) | Phase 0–8 completed milestones and Phase 9+ roadmap |
+| [CONTEXT.md](CONTEXT.md) | Technical decisions, dataset insights, and resolved engineering challenges |
+| [docs/API_SPEC.md](docs/API_SPEC.md) | FastAPI REST & WebSocket endpoint specifications |
+| [docs/DATABASE_DESIGN.md](docs/DATABASE_DESIGN.md) | MongoDB Atlas collections, schemas, and indexes |
+| [docs/ML_DESIGN.md](docs/ML_DESIGN.md) | ML pipelines, feature engineering, metrics, and resource formulas |
+| [docs/EMDAT_SCHEMA_ANALYSIS.md](docs/EMDAT_SCHEMA_ANALYSIS.md) | EM-DAT dataset profiling and missingness analysis |
+| [docs/ADMIN_FEATURES.md](docs/ADMIN_FEATURES.md) | Admin EOC portal feature specifications |
+| [docs/PUBLIC_FEATURES.md](docs/PUBLIC_FEATURES.md) | Public Citizen Preparedness portal specifications |
+| [docs/FEATURE_CATALOG.md](docs/FEATURE_CATALOG.md) | Complete platform feature inventory |
+| [docs/UI/DESIGN_SYSTEM.md](docs/UI/DESIGN_SYSTEM.md) | Design tokens, typography, and component primitives |
+| [docs/UI/UI_UX_DESIGN.md](docs/UI/UI_UX_DESIGN.md) | Layout and user experience guidelines |
 
 ---
 
-### 🐳 Containerized Local & Cloud Deployments (Phase 8)
-Docker containerization, CI/CD, and cloud deployment configurations are ready:
-* **Local Docker Compose**: Run `docker compose up --build` (see [docs/DOCKER_SETUP.md](file:///d:/Projects/Personal/AI-Disaster-Orchastrator/docs/DOCKER_SETUP.md)).
-* **Cloud Deployment Guides**: [docs/RENDER_DEPLOYMENT.md](file:///d:/Projects/Personal/AI-Disaster-Orchastrator/docs/RENDER_DEPLOYMENT.md), [docs/VERCEL_DEPLOYMENT.md](file:///d:/Projects/Personal/AI-Disaster-Orchastrator/docs/VERCEL_DEPLOYMENT.md), [docs/CI_CD.md](file:///d:/Projects/Personal/AI-Disaster-Orchastrator/docs/CI_CD.md), and [docs/ENVIRONMENT_VARIABLES.md](file:///d:/Projects/Personal/AI-Disaster-Orchastrator/docs/ENVIRONMENT_VARIABLES.md).
+## Future Upgrades
+
+- **Phase 9 — LLM & RAG Safety Ingestion Pipeline:** Vector database (ChromaDB/Milvus) indexing FEMA/NDMA manuals for dynamic RAG-powered safety checklists, family plans, and conversational EOC assistance.
+- **Real-Time Hazard Feeds:** Webhook ingestion from **USGS** (earthquakes) and **WMO/NOAA** (cyclones/floods) to trigger automated risk alerts.
+- **Redis Prediction Caching:** Query-hash caching for recurring prediction and dashboard aggregation requests.
+- **Interactive SHAP Explainability:** Visual per-feature Shapley attribution charts on the Admin Predictor view.
+- **ESLint Strictness Refactoring:** Clean up remaining pre-existing TypeScript `any` annotations and React 19 `set-state-in-effect` patterns across Phase 1–7 frontend pages.
+
+---
+
+## Author
+
+**Ahana Banerjee**  
+GitHub: [@ahana4banerjee](https://github.com/ahana4banerjee)
+JNTUH, 4th year, ECE
