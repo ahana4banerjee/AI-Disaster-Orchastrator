@@ -164,7 +164,7 @@ class SimulationManager:
         elif next_step == 4:
             next_step_doc = await TimelineEngine.run_step_4(scenario, previous_step_doc, db)
         else:
-            # Fallback/placeholder for steps 2, 3, 4 (implemented in Chunks 8, 9, 10)
+            # Defensive fallback for unexpected step indices
             from app.services.cascade_engine import CascadeRulesEngine
             new_infra = CascadeRulesEngine.process_cascades(previous_step_doc.get("infrastructureStates", []), hours_elapsed=next_step * 12)
             prev_metrics = previous_step_doc.get("metrics", {})

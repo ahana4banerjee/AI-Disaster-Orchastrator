@@ -21,4 +21,4 @@ class Settings(BaseSettings):
         env_file_encoding = 'utf-8'
 
 settings = Settings()
-print(f"Loaded database configuration from environment. Target MONGO_URI: {settings.MONGO_URI}")
+print("Loaded database configuration from environment.")

@@ -117,7 +117,7 @@ class TestMLSimilarity(unittest.TestCase):
         self.assertEqual(third_match["similarityPercentage"], 70.0) # 100 * (1 - 0.30)
         
         # Check matching schema fields
-        expected_fields = {"year", "country", "location", "magnitude", "deaths", "affectedPopulation", "economicDamageUSD", "similarityPercentage"}
+        expected_fields = {"year", "disasterType", "country", "location", "magnitude", "deaths", "affectedPopulation", "economicDamageUSD", "severityClass", "similarityPercentage"}
         self.assertEqual(set(first_match.keys()), expected_fields)
 
 if __name__ == '__main__':

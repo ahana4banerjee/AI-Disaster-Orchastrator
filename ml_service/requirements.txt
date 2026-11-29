@@ -5,4 +5,5 @@ xgboost>=1.7.0
 lightgbm>=3.3.0
 joblib>=1.2.0
 numpy>=1.22.0
+pandas>=2.0.0
 redis>=4.5.0
