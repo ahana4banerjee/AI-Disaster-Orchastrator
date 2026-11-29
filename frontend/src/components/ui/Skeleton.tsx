@@ -52,6 +52,8 @@ export function TableSkeleton({ rows = 5, cols = 6 }: { rows?: number; cols?: nu
   );
 }
 
+const CHART_BAR_HEIGHTS = [38, 62, 48, 74, 52, 68, 42, 78, 56, 64, 46, 70];
+
 export function ChartSkeleton() {
   return (
     <div className="w-full h-72 border border-border-custom border-dashed rounded-lg p-5 flex flex-col justify-between bg-bg-secondary">
@@ -63,8 +65,8 @@ export function ChartSkeleton() {
         <Skeleton className="h-8 w-24" />
       </div>
       <div className="flex-1 flex items-end gap-3 mt-6">
-        {Array.from({ length: 12 }).map((_, i) => (
-          <Skeleton key={i} className="w-full" style={{ height: `${20 + Math.random() * 60}%` }} />
+        {CHART_BAR_HEIGHTS.map((height, i) => (
+          <Skeleton key={i} className="w-full" style={{ height: `${height}%` }} />
         ))}
       </div>
     </div>

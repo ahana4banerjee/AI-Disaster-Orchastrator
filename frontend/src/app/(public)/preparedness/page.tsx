@@ -18,6 +18,7 @@ import {
 import { Card } from "@/components/ui/Card";
 import { Input, Select } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
+import { apiUrl } from "@/lib/api";
 
 interface ChecklistItem {
   item: string;
@@ -66,7 +67,7 @@ export default function PreparednessAssistant() {
     setStatusMessage(null);
 
     try {
-      const url = `http://localhost:8000/api/v1/public/preparedness/checklist?country=${encodeURIComponent(country)}&disasterType=${encodeURIComponent(disasterType)}`;
+      const url = apiUrl(`/api/v1/public/preparedness/checklist?country=${encodeURIComponent(country)}&disasterType=${encodeURIComponent(disasterType)}`);
       const res = await fetch(url);
       if (res.ok) {
         const data = await res.json();

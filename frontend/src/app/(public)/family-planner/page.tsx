@@ -21,6 +21,7 @@ import {
 import { Card } from "@/components/ui/Card";
 import { Input, TextArea } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
+import { apiUrl } from "@/lib/api";
 
 interface FamilyPlan {
   memberCount: number;
@@ -63,7 +64,7 @@ export default function FamilyEmergencyPlanner() {
     setLoading(true);
     setStatusMessage(null);
     try {
-      const res = await fetch("http://localhost:8000/api/v1/public/family-plan", {
+      const res = await fetch(apiUrl("/api/v1/public/family-plan"), {
         headers: {
           Authorization: `Bearer ${authToken}`
         }
@@ -140,7 +141,7 @@ export default function FamilyEmergencyPlanner() {
     }
 
     try {
-      const res = await fetch("http://localhost:8000/api/v1/public/family-plan", {
+      const res = await fetch(apiUrl("/api/v1/public/family-plan"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

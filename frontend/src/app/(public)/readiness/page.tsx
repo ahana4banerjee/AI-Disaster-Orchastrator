@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import { apiUrl } from "@/lib/api";
 
 interface ReadinessProfile {
   userId: string;
@@ -117,7 +118,7 @@ export default function ReadinessAssessment() {
     setLoading(true);
     setStatusMessage(null);
     try {
-      const res = await fetch("http://localhost:8000/api/v1/public/readiness", {
+      const res = await fetch(apiUrl("/api/v1/public/readiness"), {
         headers: {
           Authorization: `Bearer ${authToken}`
         }
@@ -159,7 +160,7 @@ export default function ReadinessAssessment() {
     if (!token) return;
 
     try {
-      const res = await fetch("http://localhost:8000/api/v1/public/readiness", {
+      const res = await fetch(apiUrl("/api/v1/public/readiness"), {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

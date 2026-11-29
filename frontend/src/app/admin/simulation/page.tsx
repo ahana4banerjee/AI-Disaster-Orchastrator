@@ -60,7 +60,7 @@ function SimulationPageContent() {
     if (!idParam) return;
     try {
       const token = localStorage.getItem("token") || "";
-      const res = await fetch(`http://127.0.0.1:8000/api/v1/simulations/${idParam}`, {
+      const res = await fetch(apiUrl(`/api/v1/simulations/${idParam}`), {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.status === 401) {
@@ -106,7 +106,7 @@ function SimulationPageContent() {
     if (!simId) return;
     try {
       const token = localStorage.getItem("token") || "";
-      const res = await fetch(`http://127.0.0.1:8000/api/v1/simulations/${simId}/progress`, {
+      const res = await fetch(apiUrl(`/api/v1/simulations/${simId}/progress`), {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -161,7 +161,7 @@ function SimulationPageContent() {
       const fetchSimDetails = async () => {
         try {
           const token = localStorage.getItem("token") || "";
-          const res = await fetch(`http://127.0.0.1:8000/api/v1/simulations/${idParam}`, {
+          const res = await fetch(apiUrl(`/api/v1/simulations/${idParam}`), {
             headers: { Authorization: `Bearer ${token}` }
           });
           if (res.ok) {
@@ -210,7 +210,7 @@ function SimulationPageContent() {
 
     try {
       const token = localStorage.getItem("token") || "";
-      const res = await fetch(`http://127.0.0.1:8000/api/v1/simulations/${simId}/${action}`, {
+      const res = await fetch(apiUrl(`/api/v1/simulations/${simId}/${action}`), {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -384,7 +384,7 @@ function SimulationPageContent() {
       const stepIdx = hour === 0 ? 0 : hour === 6 ? 1 : hour === 12 ? 2 : hour === 24 ? 3 : 4;
       try {
         const token = localStorage.getItem("token") || "";
-        const res = await fetch(`http://127.0.0.1:8000/api/v1/simulations/${simId}/steps/${stepIdx}`, {
+        const res = await fetch(apiUrl(`/api/v1/simulations/${simId}/steps/${stepIdx}`), {
           headers: { Authorization: `Bearer ${token}` }
         });
         if (res.ok) {
@@ -999,3 +999,4 @@ export default function SimulationPage() {
 }
 
 import { Loader2 } from "lucide-react";
+import { apiUrl } from "@/lib/api";

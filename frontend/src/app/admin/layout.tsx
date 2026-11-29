@@ -24,6 +24,7 @@ import {
   Moon,
   MessageSquare,
 } from "lucide-react";
+import { apiUrl } from "@/lib/api";
 
 export default function AdminLayout({
   children,
@@ -78,7 +79,7 @@ export default function AdminLayout({
     const pollActivity = async () => {
       try {
         const token = localStorage.getItem("token") || "";
-        const res = await fetch("http://127.0.0.1:8000/api/v1/admin/activity-feed?limit=20", {
+        const res = await fetch(apiUrl("/api/v1/admin/activity-feed?limit=20"), {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!res.ok) return;
@@ -126,7 +127,7 @@ export default function AdminLayout({
 
     const verifyToken = async () => {
       try {
-        const res = await fetch("http://localhost:8000/api/v1/auth/me", {
+        const res = await fetch(apiUrl("/api/v1/auth/me"), {
           headers: {
             Authorization: `Bearer ${token}`
           }

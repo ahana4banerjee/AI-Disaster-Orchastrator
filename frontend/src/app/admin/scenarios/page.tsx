@@ -22,6 +22,7 @@ import {
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { ScenarioCard } from "@/components/ui/ScenarioCard";
+import { apiUrl } from "@/lib/api";
 
 interface TimelineParameters {
   durationHours: number;
@@ -119,7 +120,7 @@ export default function ScenariosLibrary() {
     setLoading(true);
     try {
       const token = localStorage.getItem("token") || "";
-      let url = `http://localhost:8000/api/v1/scenarios/?page=${page}&limit=6`;
+      let url = apiUrl(`/api/v1/scenarios/?page=${page}&limit=6`);
       if (search) url += `&search=${encodeURIComponent(search)}`;
       if (disasterType) url += `&disasterType=${encodeURIComponent(disasterType)}`;
       if (statusFilter) url += `&status=${encodeURIComponent(statusFilter)}`;
@@ -187,7 +188,7 @@ export default function ScenariosLibrary() {
     setActionLoading(id);
     try {
       const token = localStorage.getItem("token") || "";
-      const res = await fetch(`http://localhost:8000/api/v1/scenarios/${id}/duplicate`, {
+      const res = await fetch(apiUrl(`/api/v1/scenarios/${id}/duplicate`), {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -220,7 +221,7 @@ export default function ScenariosLibrary() {
     setActionLoading(id);
     try {
       const token = localStorage.getItem("token") || "";
-      const res = await fetch(`http://localhost:8000/api/v1/scenarios/${id}`, {
+      const res = await fetch(apiUrl(`/api/v1/scenarios/${id}`), {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`,

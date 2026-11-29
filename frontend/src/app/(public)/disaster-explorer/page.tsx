@@ -24,6 +24,7 @@ import { Card } from "@/components/ui/Card";
 import { TableSkeleton } from "@/components/ui/Skeleton";
 import { SeverityBadge } from "@/components/ui/SeverityBadge";
 import { Timeline, TimelineItem } from "@/components/ui/Timeline";
+import { apiUrl } from "@/lib/api";
 
 // Dynamically load the Leaflet GIS Map with SSR disabled to prevent compilation crashes on window references
 const NearbyMap = dynamic(
@@ -99,7 +100,7 @@ export default function PublicDisasterExplorer() {
     setLoading(true);
     setStatusMessage(null);
     try {
-      let url = `http://localhost:8000/api/v1/public/disasters?page=${page}&limit=10`;
+      let url = apiUrl(`/api/v1/public/disasters?page=${page}&limit=10`);
       if (countryFilter) url += `&country=${encodeURIComponent(countryFilter)}`;
       if (typeFilter) url += `&disasterType=${encodeURIComponent(typeFilter)}`;
       if (yearFilter) url += `&year=${encodeURIComponent(yearFilter)}`;
@@ -141,7 +142,7 @@ export default function PublicDisasterExplorer() {
     setLoading(true);
     setStatusMessage(null);
     try {
-      const url = `http://localhost:8000/api/v1/public/disasters/nearby?longitude=${longitude}&latitude=${latitude}&radiusKm=${radiusKm}&limit=${limitNearby}`;
+      const url = apiUrl(`/api/v1/public/disasters/nearby?longitude=${longitude}&latitude=${latitude}&radiusKm=${radiusKm}&limit=${limitNearby}`);
       const res = await fetch(url);
       if (res.ok) {
         const result = await res.json();

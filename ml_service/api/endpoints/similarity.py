@@ -16,7 +16,7 @@ sys.path.insert(0, base_dir)
 
 from src.preprocessing import DisasterPreprocessor
 
-registry_dir = os.path.join(base_dir, "models", "registry")
+registry_dir = os.getenv("MODEL_REGISTRY_PATH") or os.path.join(base_dir, "models", "registry")
 prep_path = os.path.join(registry_dir, "preprocessor.joblib")
 knn_path = os.path.join(registry_dir, "knn_similarity.joblib")
 scaler_path = os.path.join(registry_dir, "similarity_scaler.joblib")
@@ -36,8 +36,10 @@ def get_similarity_resources():
         state_cache["scaler"] = joblib.load(scaler_path)
         state_cache["records"] = joblib.load(records_path)
         
-        # Load country centroids
-        centroids_path = os.path.join(base_dir, "..", "scripts", "country_centroids.json")
+        # Load country centroids (bundled in ml_service for container builds, fallback to scripts/)
+        local_centroids = os.path.join(base_dir, "country_centroids.json")
+        scripts_centroids = os.path.join(base_dir, "..", "scripts", "country_centroids.json")
+        centroids_path = local_centroids if os.path.exists(local_centroids) else scripts_centroids
         centroids = {}
         if os.path.exists(centroids_path):
             with open(centroids_path, "r", encoding="utf-8") as f:

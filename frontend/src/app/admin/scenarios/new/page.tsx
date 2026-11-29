@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import { apiUrl } from "@/lib/api";
 
 interface FormState {
   name: string;
@@ -117,7 +118,7 @@ export default function CreateScenarioWizard() {
       };
 
       const token = localStorage.getItem("token") || "";
-      const res = await fetch("http://localhost:8000/api/v1/scenarios/", {
+      const res = await fetch(apiUrl("/api/v1/scenarios/"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -6,6 +6,7 @@ import { Search, Compass, AlertTriangle, Loader2 } from "lucide-react";
 import { Input, Select } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { SeverityBadge } from "@/components/ui/SeverityBadge";
+import { apiUrl } from "@/lib/api";
 
 interface SimilarMatch {
   year: number;
@@ -36,7 +37,7 @@ export default function SimilarityPage() {
     setError(null);
     try {
       const token = localStorage.getItem("token") || "";
-      const res = await fetch("http://127.0.0.1:8000/api/v1/predict/similarity", {
+      const res = await fetch(apiUrl("/api/v1/predict/similarity"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

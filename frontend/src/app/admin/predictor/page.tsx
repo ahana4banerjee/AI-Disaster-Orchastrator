@@ -7,6 +7,7 @@ import { Input, Select } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { SeverityBadge } from "@/components/ui/SeverityBadge";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { apiUrl } from "@/lib/api";
 
 interface FeatureDriver {
   name: string;
@@ -60,7 +61,7 @@ export default function PredictorPage() {
         Drought: "Drought",
       };
 
-      const res = await fetch("http://127.0.0.1:8000/api/v1/predict/impact", {
+      const res = await fetch(apiUrl("/api/v1/predict/impact"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

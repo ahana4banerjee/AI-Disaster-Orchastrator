@@ -18,8 +18,8 @@ async def connect_to_mongo():
     try:
         logger.info("Connecting to MongoDB database...")
         db_helper.client = AsyncIOMotorClient(settings.MONGO_URI)
-        # Fallback to 'disaster_db' if default database is not specified in the URI
-        db_helper.db = db_helper.client.get_default_database(default="disaster_db")
+        # Fallback to configured DATABASE_NAME if default database is not specified in the URI
+        db_helper.db = db_helper.client.get_default_database(default=settings.DATABASE_NAME)
         # Ping connection to verify access/connectivity
         await db_helper.db.command("ping")
         logger.info("Successfully connected to MongoDB and verified connection with ping.")

@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { SeverityBadge } from "@/components/ui/SeverityBadge";
+import { apiUrl } from "@/lib/api";
 
 interface ReportListItem {
   id?: string;
@@ -154,7 +155,7 @@ function ReportsPageContent() {
     setError(null);
     try {
       const token = localStorage.getItem("token") || "";
-      const res = await fetch("http://127.0.0.1:8000/api/v1/reports/?limit=50", {
+      const res = await fetch(apiUrl("/api/v1/reports/?limit=50"), {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.status === 401) {
@@ -179,7 +180,7 @@ function ReportsPageContent() {
   const fetchSimulations = useCallback(async () => {
     try {
       const token = localStorage.getItem("token") || "";
-      const res = await fetch("http://127.0.0.1:8000/api/v1/simulations/?limit=50", {
+      const res = await fetch(apiUrl("/api/v1/simulations/?limit=50"), {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {
@@ -208,7 +209,7 @@ function ReportsPageContent() {
       setError(null);
       try {
         const token = localStorage.getItem("token") || "";
-        const res = await fetch(`http://127.0.0.1:8000/api/v1/reports/${reportId}`, {
+        const res = await fetch(apiUrl(`/api/v1/reports/${reportId}`), {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (res.status === 401) {
@@ -252,7 +253,7 @@ function ReportsPageContent() {
     setError(null);
     try {
       const token = localStorage.getItem("token") || "";
-      const res = await fetch("http://127.0.0.1:8000/api/v1/reports/", {
+      const res = await fetch(apiUrl("/api/v1/reports/"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -286,7 +287,7 @@ function ReportsPageContent() {
     if (!window.confirm("Delete this compiled Situation Report?")) return;
     try {
       const token = localStorage.getItem("token") || "";
-      const res = await fetch(`http://127.0.0.1:8000/api/v1/reports/${reportId}`, {
+      const res = await fetch(apiUrl(`/api/v1/reports/${reportId}`), {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -307,7 +308,7 @@ function ReportsPageContent() {
     try {
       const token = localStorage.getItem("token") || "";
       const res = await fetch(
-        `http://127.0.0.1:8000/api/v1/reports/${selectedReportId}/${format}`,
+        apiUrl(`/api/v1/reports/${selectedReportId}/${format}`),
         {
           headers: { Authorization: `Bearer ${token}` },
         }

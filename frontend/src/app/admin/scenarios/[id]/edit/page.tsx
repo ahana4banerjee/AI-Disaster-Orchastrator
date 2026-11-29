@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import { apiUrl } from "@/lib/api";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -80,7 +81,7 @@ export default function EditScenarioWizard({ params }: PageProps) {
       setLoading(true);
       try {
         const token = localStorage.getItem("token") || "";
-        const res = await fetch(`http://localhost:8000/api/v1/scenarios/${id}`, {
+        const res = await fetch(apiUrl(`/api/v1/scenarios/${id}`), {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -204,7 +205,7 @@ export default function EditScenarioWizard({ params }: PageProps) {
       };
 
       const token = localStorage.getItem("token") || "";
-      const res = await fetch(`http://localhost:8000/api/v1/scenarios/${id}`, {
+      const res = await fetch(apiUrl(`/api/v1/scenarios/${id}`), {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

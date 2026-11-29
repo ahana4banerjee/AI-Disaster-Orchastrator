@@ -199,17 +199,18 @@ Each phase contains specific goals, dependencies, deliverables, risks, and crite
 
 ---
 
-## Phase 8: Deployment & Optimization
+## Phase 8: Containerization, CI/CD & Deployment Preparation (Repository Ready)
 
 ### Goals
-* Dockerize the Next.js frontend, FastAPI backend, and ML inference service.
-* Integrate Redis cache instances to catch recurring predictions and scenario parameters.
-* Setup local Kubernetes or docker-compose configurations representing a high-availability production cluster.
+* Containerize the Next.js frontend, FastAPI backend, and ML inference service with non-root users and health checks. [DONE]
+* Finalize `docker-compose.yml` for local orchestration (`ml_service`, `backend`, `frontend`) with external MongoDB Atlas. [DONE]
+* Standardize frontend API/WebSocket URLs (`NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_WS_URL`) and backend cross-origin CORS/cookie settings. [DONE]
+* Prepare `render.yaml`, Vercel deployment guide, and `.github/workflows/ci.yml` CI pipeline. [DONE]
+* Execute manual cloud deployment to Render, Vercel, and MongoDB Atlas production. [MANUAL]
 
 ### Deliverables
-* **Dockerfiles**: Modular configuration templates for every layer.
-* **Compose File**: `docker-compose.yml` linking Gateway, Core, ML Service, Redis, and a local Mongo container.
-* **Redis Caching Pipeline**: Middleware intercepts checking query hashes in Redis.
+* **Dockerfiles & Compose**: `backend/Dockerfile`, `ml_service/Dockerfile`, `frontend/Dockerfile`, `.dockerignore` files, and `docker-compose.yml`. [DONE]
+* **Cloud & CI/CD Configs**: `render.yaml`, `.github/workflows/ci.yml`, `.env.example` templates, and `docs/{DOCKER_SETUP,VERCEL_DEPLOYMENT,RENDER_DEPLOYMENT,CI_CD,ENVIRONMENT_VARIABLES,PHASE_8_COMPLETION_REPORT}.md`. [DONE]
 
 ### Dependencies
 * Successful completion of Phase 7.

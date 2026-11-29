@@ -125,7 +125,7 @@ We follow a progressive roadmap containing clear exit milestones:
 * [x] **Phase 5: Scenario Template Engine** (Comparing saved simulations side-by-side)
 * [x] **Phase 6: Asynchronous Simulation Engine** (Temporal progression Hour 0–48, WebSocket streaming, infrastructure cascades, SVG transit maps, healthcare trackers, KNN recovery forecasts, Resource Recommendation & Deficit Analyzer, and `/admin/resources` dashboard)
 * [x] **Phase 7: AI Situation Report & Exports** (Immutable versioned snapshots, active/incomplete simulation support, AI provenance section, ReportLab multi-page EOC PDFs, Markdown & CSV exports, `/admin/reports` portal, and EOC Admin Activity & Comms Side Portal)
-* [ ] **Phase 8: Deployment & Optimization** (Docker Compose cluster, Redis cache checks)
+* [x] **Phase 8: Containerization, CI/CD & Deployment Preparation** (Multi-stage Dockerfiles, `docker-compose.yml`, centralized `NEXT_PUBLIC_API_URL`/`NEXT_PUBLIC_WS_URL`, `render.yaml`, GitHub Actions CI, and Vercel/Render/Atlas deployment guides — ready for manual cloud deployment)
 
 ---
 
@@ -214,5 +214,7 @@ npm run dev
 
 ---
 
-### 🐳 Containerized Production Deployments (Future Phase)
-Docker containerization and production scaling workflows using `docker-compose` will be finalized in **Phase 8 (Deployment & Optimization)**. The current `docker-compose.yml` config serves as a scaffolding representation and is not required for local development runs.
+### 🐳 Containerized Local & Cloud Deployments (Phase 8)
+Docker containerization, CI/CD, and cloud deployment configurations are ready:
+* **Local Docker Compose**: Run `docker compose up --build` (see [docs/DOCKER_SETUP.md](file:///d:/Projects/Personal/AI-Disaster-Orchastrator/docs/DOCKER_SETUP.md)).
+* **Cloud Deployment Guides**: [docs/RENDER_DEPLOYMENT.md](file:///d:/Projects/Personal/AI-Disaster-Orchastrator/docs/RENDER_DEPLOYMENT.md), [docs/VERCEL_DEPLOYMENT.md](file:///d:/Projects/Personal/AI-Disaster-Orchastrator/docs/VERCEL_DEPLOYMENT.md), [docs/CI_CD.md](file:///d:/Projects/Personal/AI-Disaster-Orchastrator/docs/CI_CD.md), and [docs/ENVIRONMENT_VARIABLES.md](file:///d:/Projects/Personal/AI-Disaster-Orchastrator/docs/ENVIRONMENT_VARIABLES.md).

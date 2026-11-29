@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { wsUrl } from "@/lib/api";
 
 export interface WebSocketMessage {
   type: string;
@@ -28,9 +29,9 @@ export function useSimulationWebSocket(
     const connect = () => {
       setError(null);
       const token = localStorage.getItem("token") || "";
-      const wsUrl = `ws://127.0.0.1:8000/api/v1/simulations/${simulationId}/ws?token=${encodeURIComponent(token)}`;
+      const socketUrl = wsUrl(`/api/v1/simulations/${simulationId}/ws?token=${encodeURIComponent(token)}`);
 
-      const socket = new WebSocket(wsUrl);
+      const socket = new WebSocket(socketUrl);
       socketRef.current = socket;
 
       socket.onopen = () => {

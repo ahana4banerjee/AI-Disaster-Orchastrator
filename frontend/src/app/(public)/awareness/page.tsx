@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import { apiUrl } from "@/lib/api";
 
 interface HazardSummary {
   hazard: string;
@@ -72,7 +73,7 @@ export default function DisasterAwarenessHub() {
     setLoading(true);
     setStatusMessage(null);
     try {
-      const res = await fetch("http://localhost:8000/api/v1/public/awareness");
+      const res = await fetch(apiUrl("/api/v1/public/awareness"));
       if (res.ok) {
         const data = await res.json();
         if (data && data.length > 0) {

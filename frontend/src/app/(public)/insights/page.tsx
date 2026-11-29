@@ -15,6 +15,7 @@ import {
 import { Card } from "@/components/ui/Card";
 import { TableSkeleton } from "@/components/ui/Skeleton";
 import { SeverityBadge } from "@/components/ui/SeverityBadge";
+import { apiUrl } from "@/lib/api";
 
 // Dynamically load the Leaflet GIS Map with SSR disabled to prevent compilation crashes on window references
 const InsightsMap = dynamic(
@@ -63,7 +64,7 @@ export default function RegionalDisasterInsights() {
     setLoading(true);
     setStatusMessage(null);
     try {
-      const res = await fetch("http://localhost:8000/api/v1/analytics/regional-risk");
+      const res = await fetch(apiUrl("/api/v1/analytics/regional-risk"));
       if (res.ok) {
         const data = await res.json();
         if (data && data.length > 0) {

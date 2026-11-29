@@ -81,17 +81,17 @@ async def login_for_access_token(
     )
     refresh_token = create_access_token(
         data={"sub": user["email"], "role": user.get("role", "public_user")},
-        expires_delta=timedelta(days=7)
+        expires_delta=timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)
     )
     
-    # Set the refresh token as an HTTPOnly cookie
+    # Set the refresh token as an HTTPOnly cookie (SameSite=None + Secure in production for Vercel <-> Render)
     response.set_cookie(
         key="refresh_token",
         value=refresh_token,
         httponly=True,
-        max_age=7 * 24 * 60 * 60, # 7 days
-        samesite="lax",
-        secure=False
+        max_age=settings.REFRESH_TOKEN_EXPIRE_DAYS * 24 * 60 * 60,
+        samesite=settings.effective_cookie_samesite,
+        secure=settings.effective_cookie_secure,
     )
     
     return {

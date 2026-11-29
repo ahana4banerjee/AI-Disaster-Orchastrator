@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import { apiUrl } from "@/lib/api";
 
 export default function PublicHomePage() {
   const [stats, setStats] = React.useState({
@@ -34,7 +35,7 @@ export default function PublicHomePage() {
         return;
       }
       try {
-        const res = await fetch("http://localhost:8000/api/v1/analytics/dashboard", {
+        const res = await fetch(apiUrl("/api/v1/analytics/dashboard"), {
           headers: {
             Authorization: `Bearer ${token}`,
           },
