@@ -481,6 +481,7 @@ graph TD
 * **Local Orchestration**: `docker-compose.yml` runs `ml_service`, `backend`, and `frontend` on `disaster_net` with health checks and external MongoDB Atlas.
 * **Cross-Origin Security**: Explicit `FRONTEND_ORIGIN` / `FRONTEND_ORIGIN_REGEX` CORS allowlists and `SameSite=None; Secure` HTTPOnly refresh cookies in production.
 * **CI/CD**: `.github/workflows/ci.yml` validates backend tests (`110`), ML tests (`12`) + smoke checks, frontend lint/build, and Docker image builds.
+* **Full Deployment Guide**: See [docs/DEPLOYMENT_ARCHITECTURE.md](file:///d:/Projects/Personal/AI-Disaster-Orchastrator/docs/DEPLOYMENT_ARCHITECTURE.md).
 
 ---
 

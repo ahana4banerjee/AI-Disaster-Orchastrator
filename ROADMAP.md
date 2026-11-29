@@ -199,18 +199,18 @@ Each phase contains specific goals, dependencies, deliverables, risks, and crite
 
 ---
 
-## Phase 8: Containerization, CI/CD & Deployment Preparation (Repository Ready)
+## Phase 8: Containerization, CI/CD & Production Deployment (Completed)
 
 ### Goals
 * Containerize the Next.js frontend, FastAPI backend, and ML inference service with non-root users and health checks. [DONE]
 * Finalize `docker-compose.yml` for local orchestration (`ml_service`, `backend`, `frontend`) with external MongoDB Atlas. [DONE]
 * Standardize frontend API/WebSocket URLs (`NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_WS_URL`) and backend cross-origin CORS/cookie settings. [DONE]
-* Prepare `render.yaml`, Vercel deployment guide, and `.github/workflows/ci.yml` CI pipeline. [DONE]
-* Execute manual cloud deployment to Render, Vercel, and MongoDB Atlas production. [MANUAL]
+* Prepare `render.yaml` and `.github/workflows/ci.yml` CI pipeline. [DONE]
+* Deploy the live stack across Vercel (Frontend), Render (Backend & ML Service), and MongoDB Atlas. [DONE]
 
 ### Deliverables
 * **Dockerfiles & Compose**: `backend/Dockerfile`, `ml_service/Dockerfile`, `frontend/Dockerfile`, `.dockerignore` files, and `docker-compose.yml`. [DONE]
-* **Cloud & CI/CD Configs**: `render.yaml`, `.github/workflows/ci.yml`, `.env.example` templates, and `docs/{DOCKER_SETUP,VERCEL_DEPLOYMENT,RENDER_DEPLOYMENT,CI_CD,ENVIRONMENT_VARIABLES,PHASE_8_COMPLETION_REPORT}.md`. [DONE]
+* **Cloud & CI/CD Configs**: `render.yaml`, `.github/workflows/ci.yml`, `.env.example` templates, and `docs/DEPLOYMENT_ARCHITECTURE.md`. [DONE]
 
 ### Dependencies
 * Successful completion of Phase 7.

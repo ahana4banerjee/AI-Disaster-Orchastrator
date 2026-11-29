@@ -239,7 +239,7 @@ When implementing the roadmap, proceed sequentially by reading the current phase
   * **Admin Portal (`/admin/reports`)**: Live SitRep compiler, immutable snapshot preview, raw Markdown toggle, and authenticated PDF/Markdown/CSV downloads, linked from `/admin/simulation` and `/admin/resources`.
 * **Next Milestones**:
   * **Phase 7.1 (Completed)**: Admin Operations & Communication Side Portal (`AdminCommsDrawer` in `admin/layout.tsx`, `GET /api/v1/admin/activity-feed`, `GET/POST /api/v1/admin/communications` persisted in `admin_communications`).
-  * **Phase 8 (Repository Ready — Pending Manual Cloud Deployment)**: Dockerfiles (`backend/`, `ml_service/`, `frontend/`), `docker-compose.yml`, centralized `frontend/src/lib/api.ts`, cross-origin CORS/cookie hardening, `render.yaml`, `.github/workflows/ci.yml`, and deployment guides in `docs/`.
+  * **Phase 8 (Completed)**: Containerization (`backend/Dockerfile`, `ml_service/Dockerfile`, `frontend/Dockerfile`), `docker-compose.yml`, centralized `frontend/src/lib/api.ts`, cross-origin CORS/cookie hardening, `render.yaml`, `.github/workflows/ci.yml`, live cloud deployment (Vercel + Render + MongoDB Atlas), and `docs/DEPLOYMENT_ARCHITECTURE.md`.
 
 
 
