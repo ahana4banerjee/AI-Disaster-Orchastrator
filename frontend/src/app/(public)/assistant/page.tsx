@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import { apiUrl } from "@/lib/api";
 
 interface Message {
   sender: "user" | "bot";
@@ -54,7 +55,7 @@ export default function AIAssistant() {
     setSaving(true);
 
     try {
-      const res = await fetch("http://localhost:8000/api/v1/public/ai-assistant/chat", {
+      const res = await fetch(apiUrl("/api/v1/public/ai-assistant/chat"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

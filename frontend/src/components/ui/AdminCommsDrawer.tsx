@@ -11,6 +11,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { apiUrl } from "@/lib/api";
 
 interface ActivityLogItem {
   id: string;
@@ -54,7 +55,7 @@ export function AdminCommsDrawer({ open, onClose }: AdminCommsDrawerProps) {
     setError(null);
     try {
       const token = localStorage.getItem("token") || "";
-      const res = await fetch("http://127.0.0.1:8000/api/v1/admin/activity-feed?limit=40", {
+      const res = await fetch(apiUrl("/api/v1/admin/activity-feed?limit=40"), {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (!res.ok) throw new Error("Failed to load EOC activity feed");
@@ -82,7 +83,7 @@ export function AdminCommsDrawer({ open, onClose }: AdminCommsDrawerProps) {
     setError(null);
     try {
       const token = localStorage.getItem("token") || "";
-      const res = await fetch("http://127.0.0.1:8000/api/v1/admin/communications", {
+      const res = await fetch(apiUrl("/api/v1/admin/communications"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

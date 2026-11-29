@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Input, Select } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { Toast } from "@/components/ui/Toast";
+import { apiUrl, API_BASE_URL } from "@/lib/api";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -22,7 +23,7 @@ export default function RegisterPage() {
     setError("");
 
     try {
-      const res = await fetch("http://localhost:8000/api/v1/auth/register", {
+      const res = await fetch(apiUrl("/api/v1/auth/register"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -46,7 +47,7 @@ export default function RegisterPage() {
     } catch (err: any) {
       let msg = err.message || "An unexpected error occurred.";
       if (msg === "Failed to fetch") {
-        msg = "Network Connection Refused: EOC server is offline at http://localhost:8000. Verify the backend service is active.";
+        msg = `Network Connection Refused: EOC server is offline at ${API_BASE_URL}. Verify the backend service is active.`;
       }
       setError(msg);
       setToast({ message: msg, type: "error" });

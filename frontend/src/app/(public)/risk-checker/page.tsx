@@ -18,6 +18,7 @@ import {
 import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
+import { apiUrl } from "@/lib/api";
 
 interface ThreatProfile {
   disasterType: string;
@@ -67,7 +68,7 @@ export default function PublicRiskChecker() {
     setStatusMessage(null);
 
     try {
-      let url = `http://localhost:8000/api/v1/public/risk-checker?country=${encodeURIComponent(country)}`;
+      let url = apiUrl(`/api/v1/public/risk-checker?country=${encodeURIComponent(country)}`);
       if (region.trim()) url += `&region=${encodeURIComponent(region)}`;
 
       const res = await fetch(url);

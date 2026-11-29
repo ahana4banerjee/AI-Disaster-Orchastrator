@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import { apiUrl } from "@/lib/api";
 
 interface HazardGuide {
   hazard: string;
@@ -238,7 +239,7 @@ export default function HazardAwarenessDetails({ params }: { params: Promise<{ h
     setLoading(true);
     setStatusMessage(null);
     try {
-      const res = await fetch(`http://localhost:8000/api/v1/public/awareness/${pathHazard}`);
+      const res = await fetch(apiUrl(`/api/v1/public/awareness/${pathHazard}`));
       if (res.ok) {
         const data = await res.json();
         setGuide(data);
