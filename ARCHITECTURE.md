@@ -456,46 +456,31 @@ The Simulator uses an event loop progressing in temporal increments (steps) to f
 
 ## 14. Deployment Architecture
 
-Containerized cloud deployment optimized for high availability:
+The production architecture separates the Next.js frontend (Vercel), Core FastAPI backend & ML inference service (Render), and managed database (MongoDB Atlas):
 
 ```mermaid
 graph TD
-    subgraph Cloud Infrastructure [Kubernetes Cluster]
-        Ingress[Ingress Controller]
-        
-        subgraph App Pods [Stateless FastAPI Microservices]
-            AppSvc1[FastAPI Backend - Pod 1]
-            AppSvc2[FastAPI Backend - Pod 2]
-        end
-        
-        subgraph ML Pods [Stateless ML Microservices]
-            MLSvc1[ML Inference - Pod 1]
-            MLSvc2[ML Inference - Pod 2]
-        end
-        
-        subgraph Cache Pods [Cache Layer]
-            RedisSvc[(Redis Cluster)]
-        end
-    end
-    
-    subgraph Data Layer [Managed Atlas Database]
-        Mongo[(MongoDB Atlas Shards)]
+    subgraph ClientTier [Vercel - Next.js 16]
+        Frontend[Next.js Frontend]
     end
 
-    Ingress --> AppSvc1
-    Ingress --> AppSvc2
-    AppSvc1 --> MLSvc1
-    AppSvc2 --> MLSvc2
-    AppSvc1 --> RedisSvc
-    AppSvc2 --> RedisSvc
-    MLSvc1 --> RedisSvc
-    AppSvc1 --> Mongo
-    AppSvc2 --> Mongo
+    subgraph RenderTier [Render - Docker Services]
+        Backend[FastAPI Backend + WebSockets]
+        ML[ML Inference Service + .joblib Registry]
+    end
+
+    subgraph DataTier [Managed Database]
+        Mongo[(MongoDB Atlas)]
+    end
+
+    Frontend -->|HTTPS / WSS| Backend
+    Backend -->|Internal HTTP| ML
+    Backend -->|Motor TLS| Mongo
 ```
 
-* **Orchestration**: Kubernetes managing stateless application pods.
-* **Network Security Policies**: Strict ingress/egress rules allowing database communication only from verified application pod subnets.
-* **Persistence Layer**: Managed MongoDB Atlas configured with multi-region replication and continuous automated backups.
+* **Local Orchestration**: `docker-compose.yml` runs `ml_service`, `backend`, and `frontend` on `disaster_net` with health checks and external MongoDB Atlas.
+* **Cross-Origin Security**: Explicit `FRONTEND_ORIGIN` / `FRONTEND_ORIGIN_REGEX` CORS allowlists and `SameSite=None; Secure` HTTPOnly refresh cookies in production.
+* **CI/CD**: `.github/workflows/ci.yml` validates backend tests (`110`), ML tests (`12`) + smoke checks, frontend lint/build, and Docker image builds.
 
 ---
 
