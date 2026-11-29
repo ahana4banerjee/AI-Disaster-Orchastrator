@@ -1,0 +1,47 @@
+services:
+  # Private ML Inference Microservice (internal-only on Render paid plans;
+  # switch type to 'web' if deploying on Render Free tier - see docs/RENDER_DEPLOYMENT.md)
+  - type: pserv
+    name: disaster-ml-service
+    runtime: docker
+    dockerfilePath: ./ml_service/Dockerfile
+    dockerContext: ./ml_service
+    plan: starter
+    autoDeploy: false
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8001"
+      - key: MODEL_REGISTRY_PATH
+        value: /app/models/registry
+
+  # Public Core FastAPI Backend + WebSocket Gateway
+  - type: web
+    name: disaster-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: starter
+    autoDeploy: false
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: DATABASE_NAME
+        value: disaster_db
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "15"
+      - key: REFRESH_TOKEN_EXPIRE_DAYS
+        value: "7"
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: FRONTEND_ORIGIN_REGEX
+        sync: false
+      - key: ML_SERVICE_URL
+        value: http://disaster-ml-service:8001
